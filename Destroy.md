@@ -1,6 +1,6 @@
 # Destroy
 
-purge the project:
+Purge the project:
 ```shell
 bundle install
 rake db:drop
