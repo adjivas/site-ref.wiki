@@ -13,7 +13,7 @@ Generate the *site-ref*:
 ```shell
 rails generate scaffold Departement name:string
 rails generate scaffold Diagnostic name:string description:text help:string adult:integer duration:date diagnostic:references departement:references
-rails generate scaffold User link:string gender:integer birthdate:date patient:integer begin:date end:date info_research:bool email_research:bool departement:references diagnostic:references
+rails generate scaffold User link:string gender:integer birthdate:date patient:integer begin:date end:date info_research:boolean email_research:boolean departement:references diagnostic:references
 rails generate scaffold Language name:string
 rails generate scaffold Proposition published:date message:text reply:text user:references approved:integer
 rails generate scaffold Juridical name:string
