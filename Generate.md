@@ -27,7 +27,7 @@ rake db:migrate
 
 ### Gemfile
 ```
-echo "source 'https://rubygems.org'\n\
+echo -e "source 'https://rubygems.org'\n\
 \n\
 \n\
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'\n\
