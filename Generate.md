@@ -79,7 +79,7 @@ gem 'geocoder'\n\
 gem 'gmaps4rails'\n\
 \n\
 gem 'devise'\n\
-gem 'activeadmin', github: 'activeadmin'\n\"
+gem 'activeadmin', github: 'activeadmin'\n\" > Gemfile
 ```
 
 ### Map
