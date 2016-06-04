@@ -29,11 +29,11 @@ rake db:migrate
 gem install geocoder
 gem install gmaps4rails
 
-bundle install
-
-# Genfile
+# Gemfile
 echo "gem 'geocoder' >> Gemfile
 echo "gem 'gmaps4rails' >> Gemfile
+
+bundle install
 
 # app/assets/javascripts/application.js
 echo -e '$d\nw\nq'| ed application.js
