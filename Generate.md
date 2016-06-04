@@ -25,6 +25,63 @@ rails generate scaffold Project name:string link:string description:string publi
 rake db:migrate
 ```
 
+### Gemfile
+```
+echo "source 'https://rubygems.org'\n\
+\n\
+\n\
+# Bundle edge Rails instead: gem 'rails', github: 'rails/rails'\n\
+gem 'rails', '4.2.6'\n\
+# Use SCSS for stylesheets\n\
+gem 'sass-rails', '~> 5.0'\n\
+# Use Uglifier as compressor for JavaScript assets\n\
+gem 'uglifier', '>= 1.3.0'\n\
+# Use CoffeeScript for .coffee assets and views\n\
+gem 'coffee-rails', '~> 4.1.0'\n\
+# See https://github.com/rails/execjs#readme for more supported runtimes\n\
+# gem 'therubyracer', platforms: :ruby\n\
+\n\
+# Use jquery as the JavaScript library
+gem 'jquery-rails'\n\
+# Turbolinks makes following links in your web application faster. Read more: https://github.com/rails/turbolinks\n\
+gem 'turbolinks'\n\
+# Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder\n\
+gem 'jbuilder', '~> 2.0'\n\
+# bundle exec rake doc:rails generates the API under doc/api.\n\
+gem 'sdoc', '~> 0.4.0', group: :doc\n\
+\n\
+# Use ActiveModel has_secure_password\n\
+# gem 'bcrypt', '~> 3.1.7'\n\
+\n\
+# Use Unicorn as the app server\n\
+# gem 'unicorn'\n\
+\n\
+# Use Capistrano for deployment\n\
+# gem 'capistrano-rails', group: :development\n\
+\n\
+group :development, :test do\n\
+  # Call 'byebug' anywhere in the code to stop execution and get a debugger console\n\
+  gem 'byebug'\n\
+end\n\
+\n\
+group :development do\n\
+  # Use sqlite3 as the database for Active Record\n\
+  gem 'sqlite3'\n\
+\n\
+  # Access an IRB console on exception pages or by using <%= console %> in views\n\
+  gem 'web-console', '~> 2.0'\n\
+\n\
+  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring\n\
+  gem 'spring'\n\
+end\n\
+\n\
+gem 'geocoder'\n\
+gem 'gmaps4rails'\n\
+\n\
+gem 'devise'\n\
+gem 'activeadmin', github: 'activeadmin'\n\"
+```
+
 ### Map
 ```shell
 gem install geocoder
