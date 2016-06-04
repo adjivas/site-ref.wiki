@@ -19,10 +19,7 @@ rails generate scaffold Proposition published:date message:text reply:text user:
 rails generate scaffold Juridical name:string
 rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:references departement:references proposition:references
 rails generate scaffold Paper name:string description:string published:date language:references diagnostic:references proposition:references
-rails generate scaffold Usability name:string
-rails generate scaffold Author name:string email:string link:string
-rails generate scaffold Relation name:string
-rails generate scaffold Project name:string author:references link link:string notation:integer interoperable:integer customizable:integer relation:references usability:references proposition:references
+rails generate scaffold Project name:string link:string notation:integer interoperable:integer customizable:integer proposition:references
 
 rake db:migrate
 ```
