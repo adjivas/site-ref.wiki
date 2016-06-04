@@ -27,11 +27,20 @@ rake db:migrate
 ### Map
 ```shell
 gem install geocoder
+gem install gmaps4rails
+
 bundle install
 
+# Genfile
+gem 'geocoder'
+gem 'gmaps4rails'
+
 # app/assets/javascripts/application.js
+echo -e '$d\nw\nq'| ed application.js
+echo -e '$d\nw\nq'| ed application.js
 echo "//= require underscore" >> app/assets/javascripts/application.js
 echo "//= require gmaps/google" >> app/assets/javascripts/application.js
+echo "//= require_tree ." >> app/assets/javascripts/application.js
 
 # app/models/structure.rb
 echo -e '$d\nw\nq'| ed app/models/structure.rb
@@ -40,5 +49,26 @@ echo "  after_validation :geocode" >> app/models/structure.rb
 echo "end" >> app/models/structure.rb
 
 # app/controllers/structures_controller.rb
+echo -e "class StructuresController < InheritedResources::Base\n\
+\n\
+#  actions :show, :new, :create\n\
+\n\
+  def index\n\
+    @structures = Structure.all\n\
+    @hash = Gmaps4rails.build_markers(@structures) do |structure, marker|\n\
+      marker.lat structure.latitude\n\
+      marker.lng structure.longitude\n\
+    end\n\
+  end\n\
+\n\
+  private\n\
+\n\
+    def structure_params\n\
+      params.require(:structure).permit(:name, :juridical_id, :description, :address, :longitude, :latitude, :email, :phone, :link_id, :departement_id, :proposition_id)\n\
+    end\n\
+\n\
+end\n\
+\n\
+
 # app/views/structures/index.html.erb
 ```
