@@ -49,7 +49,7 @@ echo "  after_validation :geocode" >> app/models/structure.rb
 echo "end" >> app/models/structure.rb
 
 # app/controllers/structures_controller.rb
-echo -e "class StructuresController < InheritedResources::Base\n\
+echo "class StructuresController < InheritedResources::Base\n\
 \n\
 #  actions :show, :new, :create\n\
 \n\
