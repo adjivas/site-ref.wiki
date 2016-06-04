@@ -6,6 +6,9 @@ git init
 git remote add origin https://github.com/adjivas/site-ref.git
 git pull
 
+mkdir ref && cd ref
+rails new ref
+
 bundle install
 bundle update
 ```
