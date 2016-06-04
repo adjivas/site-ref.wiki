@@ -38,5 +38,5 @@ curl -L https://raw.githubusercontent.com/jashkenas/underscore/master/underscore
 
 bundle install
 rails g gmaps4rails:copy_js
-rails g gmaps4rails:copy_coffe
+rails g gmaps4rails:copy_coffee
 ```
