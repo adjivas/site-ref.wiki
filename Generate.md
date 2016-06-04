@@ -17,7 +17,7 @@ rails generate scaffold User link:string gender:integer birthdate:date patient:i
 rails generate scaffold Language name:string
 rails generate scaffold Proposition published:date message:text reply:text user:references approved:integer
 rails generate scaffold Juridical name:string
-rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:references departement:references proposition:references
+rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:string departement:references proposition:references
 rails generate scaffold Paper name:string description:string published:date language:references diagnostic:references proposition:references
 rails generate scaffold Project name:string link:string description:string published:date logo:text proposition:references
 
