@@ -27,11 +27,11 @@ rake db:migrate
 
 ### Map
 ```shell
-curl -L > Gemfile
-curl -L > app/assets/javascripts/application.js
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/Gemfile > Gemfile
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/assets/javascripts/application.js > app/assets/javascripts/application.js
 curl -L > app/views/structures/index.html.erb
 curl -L > app/controllers/structures_controller.rb
-curl -L > app/models/structure.rb
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/models/structure.rb  > app/models/structure.rb
 curl -L https://raw.githubusercontent.com/jashkenas/underscore/master/underscore.js > vendor/assets/javascripts/underscore.js
 
 bundle install
