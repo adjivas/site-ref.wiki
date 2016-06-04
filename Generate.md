@@ -4,6 +4,7 @@ Initialize the repo:
 ```shell
 git init
 git remote add origin https://github.com/adjivas/site-ref.git
+git pull
 
 bundle install
 bundle update
