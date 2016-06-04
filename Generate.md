@@ -32,8 +32,8 @@ gem install gmaps4rails
 bundle install
 
 # Genfile
-gem 'geocoder'
-gem 'gmaps4rails'
+echo "gem 'geocoder' >> Gemfile
+echo "gem 'gmaps4rails' >> Gemfile
 
 # app/assets/javascripts/application.js
 echo -e '$d\nw\nq'| ed application.js
@@ -71,4 +71,83 @@ end\n\
 \n\
 
 # app/views/structures/index.html.erb
+echo "<script src="//maps.google.com/maps/api/js?v=3.23&sensor=false&client=&key=&libraries=geometry&language=&hl=&region="></script>\n\
+<script src="//cdn.rawgit.com/mahnunchik/markerclustererplus/master/dist/markerclusterer.min.js"></script>\n\
+<script src='//cdn.rawgit.com/printercu/google-maps-utility-library-v3-read-only/master/infobox/src/infobox_packed.js' type='text/javascript'></script> <!-- only if you need custom infoboxes -->\n\
+\n\
+<p id="notice"><%= notice %></p>\n\
+\n\
+<h1>Listing Structures</h1>\n\
+\n\
+<table>\n\
+  <thead>\n\
+    <tr>\n\
+      <th>Name</th>\n\
+      <th>Juridical</th>\n\
+      <th>Description</th>\n\
+      <th>Address</th>\n\
+      <th>Longitude</th>\n\
+      <th>Latitude</th>\n\
+      <th>Email</th>\n\
+      <th>Phone</th>\n\
+      <th>Link</th>\n\
+      <th>Departement</th>\n\
+      <th>Proposition</th>\n\
+      <th colspan="3"></th>\n\
+    </tr>\n\
+  </thead>\n\
+\n\
+  <tbody>\n\
+    <% @structures.each do |structure| %>\n\
+      <tr>\n\
+        <td><%= structure.name %></td>\n\
+        <td><%= structure.juridical %></td>\n\
+        <td><%= structure.description %></td>\n\
+        <td><%= structure.address %></td>\n\
+        <td><%= structure.longitude %></td>\n\
+        <td><%= structure.latitude %></td>\n\
+        <td><%= structure.email %></td>\n\
+        <td><%= structure.phone %></td>\n\
+        <td><%= structure.link %></td>\n\
+        <td><%= structure.departement %></td>\n\
+        <td><%= structure.proposition %></td>\n\
+        <td><%= link_to 'Show', structure %></td>\n\
+        <td><%= link_to 'Edit', edit_structure_path(structure) %></td>\n\
+        <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>\n\
+      </tr>\n\
+    <% end %>\n\
+  </tbody>\n\
+</table>\n\
+\n\
+<br>\n\
+\n\
+<div style='width: 800px;'>\n\
+  <div id="map" style='width: 800px; height: 400px;'></div>\n\
+</div>\n\
+\n\
+<br>\n\
+\n\
+<script type="text/javascript">\n\
+  handler = Gmaps.build('Google');\n\
+  handler.buildMap({\n\
+  provider: {\n\
+  disableDefaultUI: true\n\
+  // pass in other Google Maps API options here\n\
+  },\n\
+  internal: {\n\
+  id: 'map'\n\
+  }\n\
+  },\n\
+  function(){\n\
+  markers = handler.addMarkers(<%=raw @hash.to_json %>);\n\
+  handler.bounds.extendWith(markers);\n\
+  handler.fitMapToBounds();\n\
+  }\n\
+  );\n\
+</script>\n\
+\n\
+<br>\n\
+\n\
+<%= link_to 'New Structure', new_structure_path %>\n\
+"
 ```
