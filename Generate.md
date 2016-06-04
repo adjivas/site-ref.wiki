@@ -2,10 +2,12 @@
 
 Initialize the repo:
 ```shell
+# From something
 git init
 git remote add origin https://github.com/adjivas/site-ref.git
-git pull
+git pull origin master
 
+# From nothing
 rails new ref && cd ref
 
 bundle install
