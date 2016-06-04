@@ -31,8 +31,8 @@ rake db:migrate
 ```shell
 curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/Gemfile > Gemfile
 curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/assets/javascripts/application.js > app/assets/javascripts/application.js
-curl -L > app/views/structures/index.html.erb
-curl -L > app/controllers/structures_controller.rb
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/views/structures/index.html.erb > app/views/structures/index.html.erb
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/controllers/structures_controller.rb > app/controllers/structures_controller.rb
 curl -L https://raw.githubusercontent.com/adjivas/site-ref/generate/app/models/structure.rb  > app/models/structure.rb
 curl -L https://raw.githubusercontent.com/jashkenas/underscore/master/underscore.js > vendor/assets/javascripts/underscore.js
 
