@@ -68,7 +68,7 @@ echo "class StructuresController < InheritedResources::Base\n\
     end\n\
 \n\
 end\n\
-\n\
+\n\"
 
 # app/views/structures/index.html.erb
 echo "<script src="//maps.google.com/maps/api/js?v=3.23&sensor=false&client=&key=&libraries=geometry&language=&hl=&region="></script>\n\
