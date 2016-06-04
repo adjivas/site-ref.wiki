@@ -36,8 +36,8 @@ echo "gem 'gmaps4rails'" >> Gemfile
 bundle install
 
 # app/assets/javascripts/application.js
-echo -e '$d\nw\nq'| ed application.js
-echo -e '$d\nw\nq'| ed application.js
+echo -e '$d\nw\nq'| ed app/assets/javascripts/application.js
+echo -e '$d\nw\nq'| ed app/assets/javascripts/application.js
 echo "//= require underscore" >> app/assets/javascripts/application.js
 echo "//= require gmaps/google" >> app/assets/javascripts/application.js
 echo "//= require_tree ." >> app/assets/javascripts/application.js
