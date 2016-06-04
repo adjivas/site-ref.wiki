@@ -30,8 +30,8 @@ gem install geocoder
 gem install gmaps4rails
 
 # Gemfile
-echo "gem 'geocoder' >> Gemfile
-echo "gem 'gmaps4rails' >> Gemfile
+echo "gem 'geocoder'" >> Gemfile
+echo "gem 'gmaps4rails'" >> Gemfile
 
 bundle install
 
