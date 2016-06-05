@@ -47,3 +47,8 @@ bundle install
 rails g gmaps4rails:copy_js
 rails g gmaps4rails:copy_coffee
 ```
+
+### Author
+```shell
+rails g controller Authorrails g controller Author
+```
