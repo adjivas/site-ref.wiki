@@ -17,3 +17,8 @@ rails destroy scaffold User
 rails destroy scaffold Diagnostic
 rails destroy scaffold Departement
 ```
+
+# Author
+```
+rails destroy scaffold Author
+```
