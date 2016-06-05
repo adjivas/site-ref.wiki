@@ -26,9 +26,9 @@ rails generate scaffold Diagnostic name:string description:text help:string adul
 rails generate scaffold User link:string gender:integer birthdate:date patient:integer begin:date end:date info_research:boolean email_research:boolean departement:references diagnostic:references
 rails generate scaffold Language name:string
 rails generate scaffold Juridical name:string
-rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:string departement:references proposition:references published:date message:text reply:text user:references approved:integer
-rails generate scaffold Paper name:string description:string published:date language:references diagnostic:references proposition:references published:date message:text reply:text user:references approved:integer
-rails generate scaffold Project name:string link:string description:string published:date logo:text proposition:references published:date message:text reply:text user:references approved:integer
+rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:string departement:references published:date message:text reply:text user:references approved:integer
+rails generate scaffold Paper name:string description:string published:date language:references diagnostic:references published:date message:text reply:text user:references approved:integer
+rails generate scaffold Project name:string link:string description:string published:date logo:text published:date message:text reply:text user:references approved:integer
 
 rake db:migrate
 ```
