@@ -27,7 +27,7 @@ rails generate scaffold User is_admin:boolean link:string gender:integer birthda
 rails generate scaffold Language name:string
 rails generate scaffold Juridical name:string
 rails generate scaffold Structure name:string juridical:references description:string address:string longitude:float latitude:float email:string phone:string link:string departement:references published:date message:text reply:text user:references approved:integer
-rails generate scaffold Paper name:string description:string published:date language:references diagnostic:references published:date message:text reply:text user:references approved:integer
+rails generate scaffold Paper name:string link:string description:string from:date language:references diagnostic:references published:date message:text reply:text user:references approved:integer
 rails generate scaffold Project name:string link:string description:string published:date logo:text published:date message:text reply:text user:references approved:integer
 
 rake db:migrate
