@@ -188,3 +188,21 @@ task :import, [:filename] => :environment do
     end
 end
 ```
+
+### Authentification
+```shell
+rails generate devise:install
+```
+
+Adds before line 38 this text to file: config/environments/development.rb
+```
+  config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
+...
+end
+```
+
+Uncomments line 28 *home#index* to file: 
+```ruby
+# You can have the root of your site routed with "root"
+root 'users#index'
+```
