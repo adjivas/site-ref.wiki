@@ -221,4 +221,5 @@ Adds before line 11 to file: app/views/layouts/application.html.erb
 Generates view *devise*:
 ```shell
 rails g devise:views
+rails generate devise USER
 ```
