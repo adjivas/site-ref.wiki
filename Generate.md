@@ -218,6 +218,15 @@ Adds before line 11 to file: app/views/layouts/application.html.erb
 </body>
 ```
 
+file: app/views/users/index.html.erb
+```
+  <tr>
+      <th>Email</th>
+
+   <tr>
+        <td><%= user.email %></td>
+```
+
 Generates view *devise*:
 ```shell
 rails g devise:views
