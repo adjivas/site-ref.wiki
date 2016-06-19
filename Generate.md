@@ -65,7 +65,7 @@ group :production do
 end
 ```
 
-adds between lines 15-16 to file: app/assets/javascripts/application.js
+Adds between lines 15-16 to file: app/assets/javascripts/application.js
 ```js
 //= require turbolinks
 ...
@@ -75,7 +75,7 @@ adds between lines 15-16 to file: app/assets/javascripts/application.js
 //= require_tree .
 ```
 
-adds between line 51-52 to file: app/views/structures/index.html.erb
+Adds between line 51-52 to file: app/views/structures/index.html.erb
 ```html
 <table>
 ...
@@ -109,7 +109,7 @@ function(){
 <br>
 ```
 
-replaces lines 6-8 to file: app/controllers/structures_controller.rb
+Replaces lines 6-8 to file: app/controllers/structures_controller.rb
 ```ruby
 <==
   # GET /structures
@@ -130,7 +130,7 @@ replaces lines 6-8 to file: app/controllers/structures_controller.rb
 ==>
 ```
 
-adds between lines 5-6 to file: app/models/structure.rb
+Adds between lines 5-6 to file: app/models/structure.rb
 ```ruby
   belongs_to :admin
 ...
@@ -140,7 +140,7 @@ adds between lines 5-6 to file: app/models/structure.rb
 end
 ```
 
-creates file *underscore.js* to: vendor/assets/javascripts/underscore.js
+Creates file *underscore.js* to: vendor/assets/javascripts/underscore.js
 ```shell
 curl -L https://raw.githubusercontent.com/jashkenas/underscore/master/underscore.js > vendor/assets/javascripts/underscore.js
 
@@ -151,4 +151,35 @@ rails g gmaps4rails:copy_coffee
 ### Author
 ```shell
 rails g controller Authorrails g controller Author
+```
+
+### Data
+Adds CSV file to: db/structures.csv
+```shell
+curl -L https://raw.githubusercontent.com/adjivas/site-ref/autism/db/structures.csv > db/structures.csv
+```
+
+Creates file lib/tasks/init_structures.rake
+```ruby
+#lib/tasks/import.rake
+require 'csv'
+
+# rake import
+desc "Imports a CSV file into an Structure table"
+task :import, [:filename] => :environment do
+    CSV.foreach('db/structures.csv', :headers => true) do |row|
+        c = Structure.new()
+        c.name = row['name']
+        c.juridical_id = row['juridical_id']
+        c.description = row['description']
+        c.address = row['address']
+        c.longitude = row['longitude']
+        c.latitude = row['latitude']
+        c.email = row['email']
+        c.phone = row['phone']
+        c.link = row['link']
+        c.approved = true
+        c.save
+    end
+end
 ```
