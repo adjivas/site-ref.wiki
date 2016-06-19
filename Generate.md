@@ -222,4 +222,6 @@ Generates view *devise*:
 ```shell
 rails g devise:views
 rails generate devise USER
+
+rake db:migrate
 ```
