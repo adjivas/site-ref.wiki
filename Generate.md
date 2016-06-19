@@ -201,8 +201,24 @@ Adds before line 38 this text to file: config/environments/development.rb
 end
 ```
 
-Uncomments line 28 *home#index* to file: 
+Uncomments line 28 *home#index* to file: config/routes.rb
 ```ruby
 # You can have the root of your site routed with "root"
 root 'users#index'
+```
+
+Adds before line 11 to file: app/views/layouts/application.html.erb
+```
+<body>
+...
+       <p class="notice"><%= notice %></p>
+       <p class="alert"><%= alert %></p>
+...
+<%= yield %>
+</body>
+```
+
+Generates view *devise*:
+```shell
+rails g devise:views
 ```
