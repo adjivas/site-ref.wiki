@@ -234,3 +234,21 @@ rails generate devise USER
 
 rake db:migrate
 ```
+
+### Limit 
+#### Departement only for admin:
+Adds condition between lines 12-13:
+```ruby
+    <% @departements.each do |departement| %>
+...
+      <%= if current_user.is_admin == 2 %>
+...
+        <tr>
+```
+
+Adds end of condition before line 20:
+```ruby
+      <% end %>
+...
+    <% end %>
+```
