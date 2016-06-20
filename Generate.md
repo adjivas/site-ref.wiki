@@ -252,3 +252,22 @@ Adds end of condition before line 20:
 ...
     <% end %>
 ```
+
+#### Structure limited for user:
+Adds condition between lines 29-30:
+```ruby
+ <% @structures.each do |structure| %>
+...
+<%= if current_user.is_admin == 2
+    or structure.approved == 1 %>
+...
+     <tr>
+```
+
+Adds end of condition before line 53:
+```ruby
+...
+        </tr>
+<% end %>
+...
+```
