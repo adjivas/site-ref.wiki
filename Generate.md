@@ -240,7 +240,7 @@ rake db:migrate
 Adds condition to line 12 to file: app/views/departements/index.html.erb
 ```ruby
 <% @departements.each do |departement| %>
-      <%= if current_user.is_admin == 2 %>
+      <%= if current_user.is_admin ? %>
         <tr>
           <td><%= departement.name %></td>
           <td><%= link_to 'Show', departement %></td>
@@ -256,7 +256,7 @@ Adds condition to line 12 to file: app/views/departements/index.html.erb
 Adds condition at line 29 to file: app/views/structures/index.html.erb
 ```ruby
     <% @structures.each do |structure| %>
-      <%= if current_user.is_admin == 2
+      <%= if current_user.is_admin ?
           or structure.approved == 1 %>
         <tr>
         <td><%= structure.name %></td>
@@ -275,7 +275,7 @@ Adds condition at line 29 to file: app/views/structures/index.html.erb
         <td><%= structure.user %></td>
         <td><%= structure.admin %></td>
         <td><%= structure.approved %></td>
-        <%= if current_user.is_admin == 2 %>
+        <%= if current_user.is_admin ? %>
         <td><%= link_to 'Show', structure %></td>
         <td><%= link_to 'Edit', edit_structure_path(structure) %></td>
         <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>
