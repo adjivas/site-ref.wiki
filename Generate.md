@@ -237,37 +237,50 @@ rake db:migrate
 
 ### Limit 
 #### Departement only for admin:
-Adds condition between lines 12-13:
+Adds condition to line 12 to file: app/views/departements/index.html.erb
 ```ruby
-    <% @departements.each do |departement| %>
-...
+<% @departements.each do |departement| %>
       <%= if current_user.is_admin == 2 %>
-...
         <tr>
-```
-
-Adds end of condition before line 20:
-```ruby
-      <% end %>
-...
+          <td><%= departement.name %></td>
+          <td><%= link_to 'Show', departement %></td>
+          <td><%= link_to 'Edit', edit_departement_path(departement) %></td>
+          <td><%= link_to 'Destroy', departement, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+        </tr>
+      <%= else redirect_to_front %>
+      <%= end %>
     <% end %>
 ```
 
 #### Structure limited for user:
-Adds condition between lines 29-30:
+Adds condition at line 29 to file: app/views/structures/index.html.erb
 ```ruby
- <% @structures.each do |structure| %>
-...
-<%= if current_user.is_admin == 2
-    or structure.approved == 1 %>
-...
-     <tr>
-```
-
-Adds end of condition before line 53:
-```ruby
-...
+    <% @structures.each do |structure| %>
+      <%= if current_user.is_admin == 2
+          or structure.approved == 1 %>
+        <tr>
+        <td><%= structure.name %></td>
+        <td><%= structure.juridical %></td>
+        <td><%= structure.description %></td>
+        <td><%= structure.address %></td>
+        <td><%= structure.longitude %></td>
+        <td><%= structure.latitude %></td>
+        <td><%= structure.email %></td>
+        <td><%= structure.phone %></td>
+        <td><%= structure.link %></td>
+        <td><%= structure.departement %></td>
+        <td><%= structure.published %></td>
+        <td><%= structure.message %></td>
+        <td><%= structure.reply %></td>
+        <td><%= structure.user %></td>
+        <td><%= structure.admin %></td>
+        <td><%= structure.approved %></td>
+        <%= if current_user.is_admin == 2 %>
+        <td><%= link_to 'Show', structure %></td>
+        <td><%= link_to 'Edit', edit_structure_path(structure) %></td>
+        <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+         <%= end %>
         </tr>
-<% end %>
-...
+      <% end %>
+    <% end %>
 ```
