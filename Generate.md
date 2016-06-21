@@ -229,10 +229,23 @@ file: app/views/users/index.html.erb
 
 Generates view *devise*:
 ```shell
-rails g devise:views
+rails generate devise:views
 rails generate devise USER
 
 rake db:migrate
+```
+
+Replaces to line 239 to file:
+```ruby
+config.sign_out_via = :delete
+...
+config.sign_out_via = :get
+```
+Adds button disconnect before line 13 to file: app/views/layouts/application.html.erb
+```ruby
+       <a href="users/sign_out">sign out</a>
+...
+<%= yield %>
 ```
 
 ### Limit 
