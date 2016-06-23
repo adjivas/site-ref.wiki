@@ -9,17 +9,17 @@
 | Page Project      | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
 | Project/new       | false | true  | true  |
-| Project/index     | true  | true  | true  |
+| Project/index     | true* | true* | true  |
 | Project/edit      | false | true* | true  |
-| Project/show      | true  | true  | true  |
+| Project/show      | true* | true* | true  |
 | Project/form      | false | true* | true  |
 
 | Page Structure    | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
 | Structure/new     | false | true  | true  |
-| Structure/index   | true  | true  | true  |
+| Structure/index   | true* | true* | true  |
 | Structure/edit    | false | true* | true  |
-| Structure/show    | true  | true  | true  |
+| Structure/show    | true* | true* | true  |
 | Structure/form    | false | true* | true  |
 
 | Page Language     | Ghost | User  | Admin |
