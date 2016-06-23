@@ -1,7 +1,7 @@
 | Page              | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
 | Paper/new         | false | true  | true  |
-| Paper/index       | true  | true  | true  |
+| Paper/index       | true* | true* | true  |
 | Paper/edit        | false | true* | true  |
 | Paper/show        | true  | true  | true  |
 | Paper/form        | false | true*  | true  |
