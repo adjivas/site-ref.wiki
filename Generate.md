@@ -235,6 +235,8 @@ rails generate devise USER
 rake db:migrate
 ```
 
+#### Authentification - menu
+
 Replaces to line 239 to file: config/initializers/devise.rb
 ```ruby
 config.sign_out_via = :delete
