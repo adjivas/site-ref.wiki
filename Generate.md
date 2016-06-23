@@ -235,7 +235,7 @@ rails generate devise USER
 rake db:migrate
 ```
 
-Replaces to line 239 to file:
+Replaces to line 239 to file: config/initializers/devise.rb
 ```ruby
 config.sign_out_via = :delete
 ...
@@ -243,7 +243,11 @@ config.sign_out_via = :get
 ```
 Adds button disconnect before line 13 to file: app/views/layouts/application.html.erb
 ```ruby
-       <a href="users/sign_out">sign out</a>
+       <% if user_signed_in? %>
+         <a href="users/sign_out">sign out</a>
+       <% else %>
+         <a href="users/sign_in">sign in</a>
+       <% end %>
 ...
 <%= yield %>
 ```
