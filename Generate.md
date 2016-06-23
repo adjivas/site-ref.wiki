@@ -262,6 +262,13 @@ Adds condition to start and end line to file: app/views/departements/index.html.
 ...
 <% end %>
 ```
+#### *User only for User or Admin*
+Adds condition to start and end line to file:
+```
+<% if user_signed_in? %>
+...
+<% end %>
+```
 
 #### Structure limited for user:
 Adds condition at line 29 to file: app/views/structures/index.html.erb
@@ -270,27 +277,27 @@ Adds condition at line 29 to file: app/views/structures/index.html.erb
       <%= if current_user.is_admin ?
           or structure.approved == 1 %>
         <tr>
-        <td><%= structure.name %></td>
-        <td><%= structure.juridical %></td>
-        <td><%= structure.description %></td>
-        <td><%= structure.address %></td>
-        <td><%= structure.longitude %></td>
-        <td><%= structure.latitude %></td>
-        <td><%= structure.email %></td>
-        <td><%= structure.phone %></td>
-        <td><%= structure.link %></td>
-        <td><%= structure.departement %></td>
-        <td><%= structure.published %></td>
-        <td><%= structure.message %></td>
-        <td><%= structure.reply %></td>
-        <td><%= structure.user %></td>
-        <td><%= structure.admin %></td>
-        <td><%= structure.approved %></td>
-        <%= if current_user.is_admin ? %>
-        <td><%= link_to 'Show', structure %></td>
-        <td><%= link_to 'Edit', edit_structure_path(structure) %></td>
-        <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-         <%= end %>
+          <td><%= structure.name %></td>
+          <td><%= structure.juridical %></td>
+          <td><%= structure.description %></td>
+          <td><%= structure.address %></td>
+          <td><%= structure.longitude %></td>
+          <td><%= structure.latitude %></td>
+          <td><%= structure.email %></td>
+          <td><%= structure.phone %></td>
+          <td><%= structure.link %></td>
+          <td><%= structure.departement %></td>
+          <td><%= structure.published %></td>
+          <td><%= structure.message %></td>
+          <td><%= structure.reply %></td>
+          <td><%= structure.user %></td>
+          <td><%= structure.admin %></td>
+          <td><%= structure.approved %></td>
+          <%= if current_user.is_admin ? %>
+            <td><%= link_to 'Show', structure %></td>
+            <td><%= link_to 'Edit', edit_structure_path(structure) %></td>
+            <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>
+          <%= end %>
         </tr>
       <% end %>
     <% end %>
