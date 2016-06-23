@@ -1,4 +1,4 @@
-| Page              | Ghost | User  | Admin |
+| Page Paper        | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
 | Paper/new         | false | true  | true  |
 | Paper/index       | true* | true* | true  |
@@ -6,23 +6,23 @@
 | Paper/show        | true* | true* | true  |
 | Paper/form        | false | true* | true  |
 
-| Page              | Ghost | User  | Admin |
+| Page Project      | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
-| Project/new       | true  | true  | true  |
+| Project/new       | false | true  | true  |
 | Project/index     | true  | true  | true  |
 | Project/edit      | false | true* | true  |
 | Project/show      | true  | true  | true  |
 | Project/form      | false | true* | true  |
 
-| Page              | Ghost | User  | Admin |
+| Page Structure    | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
-| Structure/new     | true  | true  | true  |
+| Structure/new     | false | true  | true  |
 | Structure/index   | true  | true  | true  |
 | Structure/edit    | false | true* | true  |
 | Structure/show    | true  | true  | true  |
 | Structure/form    | false | true* | true  |
 
-| Page              | Ghost | User  | Admin |
+| Page Language     | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
 | Language/new      | false | false | true  |
 | Language/index    | false | false | true  |
