@@ -255,17 +255,10 @@ Adds button disconnect before line 13 to file: app/views/layouts/application.htm
 ```
 
 ### Limit 
-#### *Departement*, *Juridical* and *Language* only for admin:
-Adds condition to start and end line to file: app/views/departements/index.html.erb, app/views/juridicals/index.html.erb and app/views/languages/index.html.erb.
+#### *User*, *Departement*, *Juridical* and *Language* only for admin:
+Adds condition to start and end line to file: app/views/users/index.html.erb, app/views/departements/index.html.erb, app/views/juridicals/index.html.erb and app/views/languages/index.html.erb.
 ```ruby
 <% if current_user.is_admin? %>
-...
-<% end %>
-```
-#### *User only for User or Admin*
-Adds condition to start and end line to file:
-```
-<% if user_signed_in? %>
 ...
 <% end %>
 ```
