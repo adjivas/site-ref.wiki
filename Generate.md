@@ -255,20 +255,12 @@ Adds button disconnect before line 13 to file: app/views/layouts/application.htm
 ```
 
 ### Limit 
-#### Departement only for admin:
-Adds condition to line 12 to file: app/views/departements/index.html.erb
+#### *Departement*, *Juridical* and *Language* only for admin:
+Adds condition to start and end line to file: app/views/departements/index.html.erb, app/views/juridicals/index.html.erb and app/views/languages/index.html.erb.
 ```ruby
-<% @departements.each do |departement| %>
-      <%= if current_user.is_admin ? %>
-        <tr>
-          <td><%= departement.name %></td>
-          <td><%= link_to 'Show', departement %></td>
-          <td><%= link_to 'Edit', edit_departement_path(departement) %></td>
-          <td><%= link_to 'Destroy', departement, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-        </tr>
-      <%= else redirect_to_front %>
-      <%= end %>
-    <% end %>
+<% if current_user.is_admin? %>
+...
+<% end %>
 ```
 
 #### Structure limited for user:
