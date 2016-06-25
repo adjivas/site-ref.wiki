@@ -171,7 +171,7 @@ require 'csv'
 
 # rake import
 desc "Imports a CSV file into an Structure table"
-task :import, [:filename] => :environment do
+task :import_structure, [:filename] => :environment do
     CSV.foreach('db/structures.csv', :headers => true) do |row|
         c = Structure.new()
         c.name = row['name']
@@ -218,15 +218,6 @@ Adds before line 11 to file: app/views/layouts/application.html.erb
 </body>
 ```
 
-file: app/views/users/index.html.erb
-```
-  <tr>
-      <th>Email</th>
-
-   <tr>
-        <td><%= user.email %></td>
-```
-
 Generates view *devise*:
 ```shell
 rails generate devise:views
@@ -246,9 +237,10 @@ config.sign_out_via = :get
 Adds button disconnect before line 13 to file: app/views/layouts/application.html.erb
 ```ruby
        <% if user_signed_in? %>
-         <a href="users/sign_out">sign out</a>
+         <%= link_to('Logout', destroy_user_session_path) %>
+         <p><%= current_user.email %></p>
        <% else %>
-         <a href="users/sign_in">sign in</a>
+          <%= link_to('Logint', new_user_session_path) %>
        <% end %>
 ...
 <%= yield %>
@@ -261,37 +253,4 @@ Adds condition to start and end line to file: app/views/users/index.html.erb, ap
 <% if current_user.is_admin? %>
 ...
 <% end %>
-```
-
-#### Structure limited for user:
-Adds condition at line 29 to file: app/views/structures/index.html.erb
-```ruby
-    <% @structures.each do |structure| %>
-      <%= if current_user.is_admin ?
-          or structure.approved == 1 %>
-        <tr>
-          <td><%= structure.name %></td>
-          <td><%= structure.juridical %></td>
-          <td><%= structure.description %></td>
-          <td><%= structure.address %></td>
-          <td><%= structure.longitude %></td>
-          <td><%= structure.latitude %></td>
-          <td><%= structure.email %></td>
-          <td><%= structure.phone %></td>
-          <td><%= structure.link %></td>
-          <td><%= structure.departement %></td>
-          <td><%= structure.published %></td>
-          <td><%= structure.message %></td>
-          <td><%= structure.reply %></td>
-          <td><%= structure.user %></td>
-          <td><%= structure.admin %></td>
-          <td><%= structure.approved %></td>
-          <%= if current_user.is_admin ? %>
-            <td><%= link_to 'Show', structure %></td>
-            <td><%= link_to 'Edit', edit_structure_path(structure) %></td>
-            <td><%= link_to 'Destroy', structure, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-          <%= end %>
-        </tr>
-      <% end %>
-    <% end %>
 ```
