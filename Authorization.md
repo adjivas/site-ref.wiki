@@ -1,9 +1,9 @@
 | User              | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
-| edit              | false | true~ | true  |
-| index             | false | true~ | true  |
+| edit              | false | true~ | true~ |
+| index             | false | true~ | true~ |
 | new               | true  | false | false |
-| show              | false | true~ | true  |
+| show              | false | true~ | true~ |
 
 | Diagnostic        | Ghost | User  | Admin |
 | ----------------- |:-----:|:-----:|:-----:|
